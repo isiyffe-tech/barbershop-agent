@@ -2,6 +2,13 @@
 .env
 *.env
 
+# Node
+node_modules/
+remotion/node_modules/
+
+# Claude Code
+.claude/
+
 # Python
 __pycache__/
 *.py[cod]
