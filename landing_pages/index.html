@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BarbershopAI — Clients text. AI books. You just cut.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fff; color:#111; overflow-x:hidden; }
+
+    /* ── Kinetic typography ── */
+    .kword {
+      display:inline-block;
+      opacity:0;
+      transform:translateY(60px) scale(0.85);
+      animation:wordIn 0.65s cubic-bezier(0.34,1.56,0.64,1) forwards;
+      margin-right:0.22em;
+    }
+    @keyframes wordIn { to { opacity:1; transform:translateY(0) scale(1); } }
+
+    /* ── Chat bubbles ── */
+    .msg-wrap { opacity:0; transform:translateY(10px); animation:bubbleIn .35s ease forwards; }
+    @keyframes bubbleIn { to { opacity:1; transform:translateY(0); } }
+
+    .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#aaa;
+           animation:dotBounce 1.2s infinite ease-in-out; }
+    .dot:nth-child(2){ animation-delay:.2s; }
+    .dot:nth-child(3){ animation-delay:.4s; }
+    @keyframes dotBounce { 0%,100%{transform:translateY(0);opacity:.5;} 30%{transform:translateY(-5px);opacity:1;} }
+
+    /* ── Phone shake (missed call) ── */
+    @keyframes shake {
+      0%,100%{transform:rotate(0deg);}
+      10%{transform:rotate(-18deg);}
+      20%{transform:rotate(18deg);}
+      30%{transform:rotate(-14deg);}
+      40%{transform:rotate(14deg);}
+      50%{transform:rotate(-8deg);}
+      60%{transform:rotate(8deg);}
+      70%{transform:rotate(-4deg);}
+      80%{transform:rotate(4deg);}
+    }
+    .shaking { animation:shake 0.8s ease-in-out infinite; transform-origin:bottom center; }
+
+    /* ── Notification rain card ── */
+    .rain-card {
+      position:absolute; top:-110px; pointer-events:none;
+      animation:cardFall linear forwards;
+    }
+    @keyframes cardFall {
+      0%   { transform:translateY(0) rotate(-2deg); opacity:0; }
+      8%   { opacity:1; }
+      90%  { opacity:1; }
+      100% { transform:translateY(900px) rotate(3deg); opacity:0; }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+
+    /* ── Float phone ── */
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+    .floating { animation:float 3s ease-in-out infinite; }
+
+    /* ── Nav ── */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100;
+          background:rgba(255,255,255,.92); backdrop-filter:blur(12px);
+          border-bottom:1px solid #f0f0f0; }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 24px;
+                 display:flex; align-items:center; justify-content:space-between; height:60px; }
+    .logo { font-size:18px; font-weight:800; letter-spacing:-.5px; }
+    .nav-links { display:flex; gap:28px; }
+    .nav-links a { font-size:14px; color:#555; text-decoration:none; font-weight:500;
+                   transition:color .2s; }
+    .nav-links a:hover { color:#111; }
+    .lang-toggle { display:flex; border:1.5px solid #e0e0e0; border-radius:100px;
+                   overflow:hidden; font-size:13px; font-weight:600; cursor:pointer; }
+    .lang-toggle button { padding:5px 14px; border:none; background:none; cursor:pointer;
+                          font-size:13px; font-weight:600; color:#888; transition:.2s; }
+    .lang-toggle button.active { background:#111; color:#fff; border-radius:100px; }
+    .nav-cta { background:#111; color:#fff; border:none; border-radius:100px;
+               padding:9px 20px; font-size:14px; font-weight:600; cursor:pointer; transition:.15s; }
+    .nav-cta:hover { background:#333; }
+
+    /* ── Section padding ── */
+    section { padding:100px 24px; }
+    .section-label { font-size:12px; font-weight:700; letter-spacing:.12em;
+                     text-transform:uppercase; color:#aaa; margin-bottom:18px; }
+
+    /* ── Pricing card ── */
+    .price-card { background:#fff; border:1.5px solid #e8e8e8; border-radius:24px;
+                  padding:40px; max-width:420px; margin:0 auto; }
+    .price-tag { font-size:56px; font-weight:900; letter-spacing:-2px; }
+    .check-item { display:flex; align-items:center; gap:10px; font-size:15px; color:#333; margin-bottom:10px; }
+    .check-dot { width:20px; height:20px; border-radius:50%; background:#111;
+                 display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
+    /* ── Before/After dashboard ── */
+    .log-entry { animation:logSlide .32s cubic-bezier(.22,1,.36,1) forwards; }
+    @keyframes logSlide { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+    .log-exit { animation:logFade .25s ease forwards; }
+    @keyframes logFade { to{opacity:0;transform:translateY(-6px);max-height:0;margin:0;padding:0;} }
+    @keyframes livePulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.6);} 60%{box-shadow:0 0 0 7px rgba(37,211,102,0);} }
+    .live-dot { animation:livePulse 2s infinite; border-radius:50%; }
+    .ba-screen { border-radius:20px; overflow:hidden; }
+    @media(max-width:860px){ .ba-grid{grid-template-columns:1fr!important;} .ba-arrow{display:none!important;} }
+
+    /* ── Dashboard card ── */
+    .dash-card { background:#111; color:#fff; border-radius:20px; padding:28px 32px; flex:1; min-width:200px; }
+    .dash-num { font-size:48px; font-weight:900; letter-spacing:-2px; }
+    .dash-label { font-size:14px; color:#888; margin-top:4px; }
+
+    /* ── CTA section ── */
+    .cta-section { background:#111; color:#fff; text-align:center; padding:100px 24px; }
+
+    /* ── Clock day timeline ── */
+    .timeline-slot { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+    .tslot-bar { height:8px; border-radius:100px; background:#111; transition:width .3s; }
+
+    /* ── Feature icon ── */
+    .feat-icon { width:64px; height:64px; object-fit:contain; margin-bottom:16px; }
+
+    /* responsive */
+    @media(max-width:768px){
+      .nav-links { display:none; }
+      .ba-col { min-width:100%; }
+      .dash-card { min-width:140px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">✂ BarbershopAI</div>
+    <div class="nav-links">
+      <a href="#how" data-t="nav_how">How it works</a>
+      <a href="#features" data-t="nav_feat">Features</a>
+      <a href="#pricing" data-t="nav_price">Pricing</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="lang-toggle">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-es" onclick="setLang('es')">ES</button>
+      </div>
+      <button class="nav-cta" data-t="nav_start" onclick="location.href='/dashboard/signup'">Start free →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section style="padding-top:140px;padding-bottom:80px;max-width:1100px;margin:0 auto;">
+  <div style="display:flex;align-items:center;gap:60px;flex-wrap:wrap;">
+
+    <!-- Left: kinetic headline -->
+    <div style="flex:1;min-width:300px;">
+      <p class="section-label" data-t="hero_label">WhatsApp AI for barbershops</p>
+      <h1 id="hero-h1" style="font-size:clamp(42px,6vw,72px);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:24px;min-height:160px;"></h1>
+      <p style="font-size:18px;color:#555;max-width:440px;line-height:1.7;margin-bottom:36px;" data-t="hero_sub">
+        Clients text your WhatsApp number. The AI books them instantly, sends reminders, and syncs to your calendar. You just show up and cut.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button style="background:#111;color:#fff;border:none;border-radius:100px;padding:16px 32px;font-size:15px;font-weight:700;cursor:pointer;" data-t="hero_cta1">Start free — 14 days</button>
+        <a href="#how" style="display:inline-flex;align-items:center;border:1.5px solid #e0e0e0;border-radius:100px;padding:16px 28px;font-size:15px;font-weight:600;color:#333;text-decoration:none;" data-t="hero_cta2">See how it works ↓</a>
+      </div>
+      <p style="font-size:13px;color:#aaa;margin-top:14px;" data-t="hero_fine">No credit card · Setup in 10 min · Cancel anytime</p>
+    </div>
+
+    <!-- Right: animated phone -->
+    <div class="floating" style="flex:1;min-width:280px;max-width:340px;margin:0 auto;">
+      <!-- Phone frame -->
+      <div style="background:#111;border-radius:44px;padding:14px;box-shadow:0 40px 80px rgba(0,0,0,.25);">
+        <!-- Screen -->
+        <div style="background:#e5ddd5;border-radius:32px;overflow:hidden;">
+          <!-- Chat header -->
+          <div style="background:#075e54;padding:14px 18px;display:flex;align-items:center;gap:12px;">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;">✂</div>
+            <div>
+              <div style="color:#fff;font-weight:700;font-size:14px;" data-t="phone_name">Elite Cuts</div>
+              <div style="color:rgba(255,255,255,.7);font-size:11px;" data-t="phone_status">AI Receptionist · online</div>
+            </div>
+          </div>
+          <!-- Chat messages area -->
+          <div id="chat-area" style="padding:14px;min-height:280px;max-height:280px;overflow:hidden;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ BEFORE / AFTER ══════════════════ -->
+<section id="before-after" style="background:#f5f5f5;border-top:1px solid #eee;border-bottom:1px solid #eee;">
+  <div style="max-width:1060px;margin:0 auto;">
+    <p class="section-label" style="text-align:center;" data-t="ba_label">The difference</p>
+    <h2 style="font-size:clamp(32px,4vw,52px);font-weight:900;text-align:center;letter-spacing:-1.5px;margin-bottom:10px;" data-t="ba_title">Two realities.</h2>
+    <p style="text-align:center;color:#999;font-size:15px;margin-bottom:52px;" data-t="ba_sub">One choice.</p>
+
+    <div class="ba-grid reveal" style="display:grid;grid-template-columns:1fr 64px 1fr;gap:0;align-items:center;">
+
+      <!-- ═══ BEFORE: live missed-call dashboard ═══ -->
+      <div class="ba-screen" style="background:#fff;border:1.5px solid #e0e0e0;box-shadow:0 2px 16px rgba(0,0,0,.06);">
+        <!-- Header -->
+        <div style="background:#fafafa;border-bottom:1px solid #ebebeb;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0;"></div>
+            <span style="font-size:12px;font-weight:700;color:#444;letter-spacing:.07em;" data-t="ba_before_lbl">WITHOUT AI</span>
+          </div>
+          <span style="font-size:10px;font-weight:700;color:#ef4444;background:#fef2f2;border:1px solid #fecaca;padding:3px 10px;border-radius:100px;letter-spacing:.05em;">OFFLINE</span>
+        </div>
+
+        <!-- Live missed-call log -->
+        <div style="padding:14px 16px;border-bottom:1px solid #f0f0f0;">
+          <div style="font-size:10px;font-weight:700;color:#bbb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;" data-t="ba_log_lbl">Recent activity</div>
+          <div id="missed-log" style="display:flex;flex-direction:column;gap:5px;min-height:152px;"></div>
+        </div>
+
+        <!-- Metrics -->
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;border-bottom:1px solid #f0f0f0;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+              <span style="font-size:12px;font-weight:600;color:#777;" data-t="ba_missed_lbl">Missed calls / week</span>
+              <span style="font-size:17px;font-weight:900;color:#ef4444;" id="before-miss-num">0</span>
+            </div>
+            <div style="height:5px;background:#f0f0f0;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:0;background:linear-gradient(90deg,#ef4444,#f87171);border-radius:3px;transition:width 1.8s cubic-bezier(.22,1,.36,1);" id="before-miss-bar"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+              <span style="font-size:12px;font-weight:600;color:#777;" data-t="ba_noshow_lbl">No-show rate</span>
+              <span style="font-size:17px;font-weight:900;color:#ef4444;" id="before-noshow-num">0%</span>
+            </div>
+            <div style="height:5px;background:#f0f0f0;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:0;background:linear-gradient(90deg,#ef4444,#f87171);border-radius:3px;transition:width 1.8s cubic-bezier(.22,1,.36,1);" id="before-noshow-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue lost -->
+        <div style="padding:14px 18px;background:#fef2f2;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;font-weight:600;color:#ef4444;" data-t="ba_rev_lost">Revenue lost / month</span>
+          <span style="font-size:22px;font-weight:900;color:#ef4444;letter-spacing:-1px;">-$3,200</span>
+        </div>
+      </div>
+
+      <!-- ═══ Center arrow ═══ -->
+      <div class="ba-arrow" style="display:flex;justify-content:center;">
+        <div style="width:42px;height:42px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.22);flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- ═══ AFTER: clean AI booking dashboard ═══ -->
+      <div class="ba-screen" style="background:#0d0d0d;border:1.5px solid #1e1e1e;box-shadow:0 20px 60px rgba(0,0,0,.35);">
+        <!-- Header -->
+        <div style="background:#141414;border-bottom:1px solid #1e1e1e;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div class="live-dot" style="width:8px;height:8px;background:#25D366;flex-shrink:0;"></div>
+            <span style="font-size:12px;font-weight:700;color:#ddd;letter-spacing:.07em;" data-t="ba_after_lbl">BARBERSHOPAI</span>
+          </div>
+          <span style="font-size:10px;font-weight:700;color:#25D366;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.25);padding:3px 10px;border-radius:100px;letter-spacing:.05em;">LIVE</span>
+        </div>
+
+        <!-- Live booking feed -->
+        <div style="padding:14px 16px;border-bottom:1px solid #1a1a1a;">
+          <div style="font-size:10px;font-weight:700;color:#333;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;" data-t="ba_book_feed">Booking feed</div>
+          <div id="booking-log" style="display:flex;flex-direction:column;gap:5px;min-height:152px;"></div>
+        </div>
+
+        <!-- Metrics -->
+        <div style="padding:14px 16px;display:flex;flex-direction:column;gap:11px;border-bottom:1px solid #1a1a1a;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+              <span style="font-size:12px;font-weight:600;color:#555;" data-t="ba_bookings_lbl">Bookings this week</span>
+              <span style="font-size:17px;font-weight:900;color:#25D366;" id="after-book-num">0</span>
+            </div>
+            <div style="height:5px;background:#1e1e1e;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:0;background:linear-gradient(90deg,#25D366,#4ade80);border-radius:3px;transition:width 1.8s cubic-bezier(.22,1,.36,1);" id="after-book-bar"></div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+              <span style="font-size:12px;font-weight:600;color:#555;" data-t="ba_response_lbl">Answer rate</span>
+              <span style="font-size:17px;font-weight:900;color:#25D366;" id="after-resp-num">0%</span>
+            </div>
+            <div style="height:5px;background:#1e1e1e;border-radius:3px;overflow:hidden;">
+              <div style="height:100%;width:0;background:linear-gradient(90deg,#25D366,#4ade80);border-radius:3px;transition:width 1.8s cubic-bezier(.22,1,.36,1);" id="after-resp-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revenue earned -->
+        <div style="padding:14px 18px;background:rgba(37,211,102,.07);border-top:1px solid rgba(37,211,102,.12);display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;font-weight:600;color:#25D366;" data-t="ba_rev_earned">Revenue this month</span>
+          <span style="font-size:22px;font-weight:900;color:#25D366;letter-spacing:-1px;">+$18,400</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ STATS BAR ══════════════════ -->
+<section style="padding:60px 24px;background:#111;color:#fff;">
+  <div style="max-width:900px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:32px;text-align:center;">
+    <div>
+      <div style="font-size:48px;font-weight:900;letter-spacing:-2px;" data-counter="847" data-suffix="+" class="stat-num">0</div>
+      <div style="font-size:14px;color:#888;margin-top:4px;" data-t="stat1">shops powered</div>
+    </div>
+    <div>
+      <div style="font-size:48px;font-weight:900;letter-spacing:-2px;" data-counter="94" data-suffix="%" class="stat-num">0</div>
+      <div style="font-size:14px;color:#888;margin-top:4px;" data-t="stat2">booking answer rate</div>
+    </div>
+    <div>
+      <div style="font-size:48px;font-weight:900;letter-spacing:-2px;" data-counter="2" data-suffix="min" class="stat-num">0</div>
+      <div style="font-size:14px;color:#888;margin-top:4px;" data-t="stat3">avg booking time</div>
+    </div>
+    <div>
+      <div style="font-size:48px;font-weight:900;letter-spacing:-2px;" data-counter="24" data-suffix="/7" class="stat-num">0</div>
+      <div style="font-size:14px;color:#888;margin-top:4px;" data-t="stat4">always on</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ 24/7 CLOCK ══════════════════ -->
+<section id="clock-section" style="max-width:1000px;margin:0 auto;">
+  <div style="display:flex;align-items:center;gap:60px;flex-wrap:wrap;">
+    <!-- SVG Clock -->
+    <div style="flex:1;min-width:240px;max-width:280px;margin:0 auto;" class="reveal">
+      <svg id="clock-svg" viewBox="0 0 220 220" style="width:100%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.12));">
+        <circle cx="110" cy="110" r="105" fill="#111" />
+        <circle cx="110" cy="110" r="95" fill="#1a1a1a" />
+        <!-- Hour markers -->
+        <g stroke="#333" stroke-width="2">
+          <line x1="110" y1="18" x2="110" y2="30" />
+          <line x1="110" y1="190" x2="110" y2="202" />
+          <line x1="18" y1="110" x2="30" y2="110" />
+          <line x1="190" y1="110" x2="202" y2="110" />
+        </g>
+        <!-- 12, 3, 6, 9 labels -->
+        <text x="110" y="46" fill="#666" font-size="12" text-anchor="middle" font-family="Inter">12</text>
+        <text x="198" y="114" fill="#666" font-size="12" text-anchor="middle" font-family="Inter">3</text>
+        <text x="110" y="188" fill="#666" font-size="12" text-anchor="middle" font-family="Inter">6</text>
+        <text x="22" y="114" fill="#666" font-size="12" text-anchor="middle" font-family="Inter">9</text>
+        <!-- Hour hand -->
+        <line id="c-hour" x1="110" y1="110" x2="110" y2="65" stroke="#fff" stroke-width="5" stroke-linecap="round" transform="rotate(0,110,110)" />
+        <!-- Minute hand -->
+        <line id="c-min" x1="110" y1="110" x2="110" y2="48" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate(0,110,110)" />
+        <!-- Second hand -->
+        <line id="c-sec" x1="110" y1="110" x2="110" y2="40" stroke="#25D366" stroke-width="1.5" stroke-linecap="round" transform="rotate(0,110,110)" />
+        <!-- Center dot -->
+        <circle cx="110" cy="110" r="5" fill="#25D366" />
+      </svg>
+    </div>
+    <!-- Text -->
+    <div style="flex:1;min-width:260px;" class="reveal" style="transition-delay:.2s;">
+      <p class="section-label" data-t="clock_label">Always available</p>
+      <h2 style="font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-1.5px;margin-bottom:18px;" data-t="clock_title">Books while you sleep.</h2>
+      <p style="font-size:16px;color:#555;line-height:1.7;margin-bottom:28px;" data-t="clock_sub">Your AI receptionist never clocks out. Clients in different time zones, late-night scrollers, early risers — every message gets an instant response.</p>
+      <!-- Day timeline -->
+      <div id="timeline" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS ══════════════════ -->
+<section id="how" style="background:#fafafa;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;">
+  <div style="max-width:860px;margin:0 auto;text-align:center;">
+    <p class="section-label" data-t="how_label">How it works</p>
+    <h2 style="font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-1.5px;margin-bottom:56px;" data-t="how_title">Three steps, zero effort.</h2>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;text-align:left;">
+
+      <div class="reveal" style="flex:1;min-width:220px;padding:32px;background:#fff;border:1.5px solid #e8e8e8;border-radius:20px;">
+        <div style="font-size:32px;margin-bottom:16px;">💬</div>
+        <div style="font-size:13px;font-weight:700;color:#aaa;margin-bottom:8px;">01</div>
+        <h3 style="font-size:19px;font-weight:800;margin-bottom:10px;" data-t="how_s1_title">Client texts your number</h3>
+        <p style="font-size:14px;color:#666;line-height:1.6;" data-t="how_s1_sub">Via WhatsApp — no app download, no login. Just a message like "Hey, can I book a haircut Saturday?"</p>
+      </div>
+
+      <div class="reveal" style="flex:1;min-width:220px;padding:32px;background:#fff;border:1.5px solid #e8e8e8;border-radius:20px;transition-delay:.1s;">
+        <div style="font-size:32px;margin-bottom:16px;">🤖</div>
+        <div style="font-size:13px;font-weight:700;color:#aaa;margin-bottom:8px;">02</div>
+        <h3 style="font-size:19px;font-weight:800;margin-bottom:10px;" data-t="how_s2_title">AI handles everything</h3>
+        <p style="font-size:14px;color:#666;line-height:1.6;" data-t="how_s2_sub">Checks availability, asks for preferences, confirms the booking — all in under 2 minutes.</p>
+      </div>
+
+      <div class="reveal" style="flex:1;min-width:220px;padding:32px;background:#fff;border:1.5px solid #e8e8e8;border-radius:20px;transition-delay:.2s;">
+        <div style="font-size:32px;margin-bottom:16px;">📅</div>
+        <div style="font-size:13px;font-weight:700;color:#aaa;margin-bottom:8px;">03</div>
+        <h3 style="font-size:19px;font-weight:800;margin-bottom:10px;" data-t="how_s3_title">Shows up in your calendar</h3>
+        <p style="font-size:14px;color:#666;line-height:1.6;" data-t="how_s3_sub">Google Calendar gets updated instantly. Client gets a reminder 1 hour before. You just cut.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ NOTIFICATION RAIN ══════════════════ -->
+<section id="rain-section" style="padding:80px 24px;background:#111;color:#fff;overflow:hidden;position:relative;">
+  <div style="max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:2;">
+    <p class="section-label" style="color:#555;" data-t="rain_label">Live bookings</p>
+    <h2 style="font-size:clamp(32px,4vw,56px);font-weight:900;letter-spacing:-2px;margin-bottom:8px;" data-t="rain_title">Bookings pouring in.</h2>
+    <p style="font-size:16px;color:#666;margin-bottom:32px;" data-t="rain_sub">Watch real bookings roll in across all shops on the platform.</p>
+    <div style="font-size:64px;font-weight:900;letter-spacing:-3px;" id="rain-counter">0</div>
+    <div style="font-size:14px;color:#555;margin-top:4px;" data-t="rain_stat">bookings handled today</div>
+  </div>
+  <!-- Cards container -->
+  <div id="rain-container" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;pointer-events:none;"></div>
+</section>
+
+<!-- ══════════════════ FEATURES ══════════════════ -->
+<section id="features" style="max-width:1000px;margin:0 auto;">
+  <p class="section-label" style="text-align:center;" data-t="feat_label">Everything included</p>
+  <h2 style="font-size:clamp(28px,4vw,48px);font-weight:900;text-align:center;letter-spacing:-1.5px;margin-bottom:56px;" data-t="feat_title">Your 24/7 receptionist.</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.0s;">
+      <img src="icon1.png" class="feat-icon" alt="Reviews">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f1_title">Google Review follow-ups</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f1_sub">Automatically sends a review link after each visit. More 5-star reviews on autopilot.</p>
+    </div>
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.05s;">
+      <img src="icon2.png" class="feat-icon" alt="Dashboard">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f2_title">Owner dashboard</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f2_sub">Today's bookings, full conversation history, settings — all in one clean dashboard.</p>
+    </div>
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.1s;">
+      <img src="icon3.png" class="feat-icon" alt="Web booking">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f3_title">Web booking page</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f3_sub">A public /book link for your Instagram bio, Google profile, or website. No app needed.</p>
+    </div>
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.15s;">
+      <img src="icon4.png" class="feat-icon" alt="Reminders">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f4_title">Automatic reminders</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f4_sub">WhatsApp reminder sent 1 hour before each appointment. Dramatically cuts no-shows.</p>
+    </div>
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.2s;">
+      <img src="icon5.png" class="feat-icon" alt="Calendar">
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f5_title">Google Calendar sync</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f5_sub">Every booking lands in Google Calendar. Your barbers see their live schedule instantly.</p>
+    </div>
+
+    <div class="reveal" style="padding:32px;border:1.5px solid #f0f0f0;border-radius:20px;transition-delay:.25s;">
+      <div style="margin-bottom:16px;">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="14" fill="#25D366"/>
+          <path d="M44.5 36.8c-.7-.36-4.26-2.1-4.92-2.34-.66-.24-1.14-.36-1.62.36-.48.72-1.86 2.34-2.28 2.82-.42.48-.84.54-1.56.18-.72-.36-3.04-1.12-5.8-3.58-2.14-1.91-3.59-4.27-4.01-4.99-.42-.72-.04-1.11.31-1.47.32-.32.72-.84 1.08-1.26.36-.42.48-.72.72-1.2.24-.48.12-.9-.06-1.26-.18-.36-1.62-3.91-2.22-5.35-.58-1.4-1.18-1.21-1.62-1.23-.42-.02-.9-.02-1.38-.02-.48 0-1.26.18-1.92.9-.66.72-2.52 2.46-2.52 6.01s2.58 6.97 2.94 7.45c.36.48 5.08 7.75 12.3 10.87 1.72.74 3.06 1.18 4.1 1.51 1.72.55 3.29.47 4.53.29 1.38-.2 4.26-1.74 4.86-3.42.6-1.68.6-3.12.42-3.42-.18-.3-.66-.48-1.36-.84z" fill="white"/>
+        </svg>
+      </div>
+      <h3 style="font-size:17px;font-weight:800;margin-bottom:8px;" data-t="f6_title">WhatsApp AI agent</h3>
+      <p style="font-size:14px;color:#666;line-height:1.6;" data-t="f6_sub">Books, reschedules, cancels — handles the full conversation intelligently in any language.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ DASHBOARD / NUMBERS ══════════════════ -->
+<section style="background:#fafafa;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;">
+  <div style="max-width:960px;margin:0 auto;">
+    <p class="section-label" style="text-align:center;" data-t="dash_label">Real results</p>
+    <h2 style="font-size:clamp(28px,4vw,48px);font-weight:900;text-align:center;letter-spacing:-1.5px;margin-bottom:48px;" data-t="dash_title">Numbers that speak.</h2>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;" id="dash-row">
+
+      <div class="dash-card reveal">
+        <div class="dash-num" data-counter="1847" data-suffix="" id="d1">0</div>
+        <div class="dash-label" data-t="d1_lbl">bookings this month</div>
+        <div style="margin-top:12px;height:3px;background:#333;border-radius:2px;overflow:hidden;">
+          <div style="height:100%;width:87%;background:#25D366;border-radius:2px;"></div>
+        </div>
+      </div>
+
+      <div class="dash-card reveal" style="transition-delay:.1s;">
+        <div class="dash-num" data-counter="94" data-suffix="k" id="d2">$0</div>
+        <div class="dash-label" data-t="d2_lbl">revenue generated</div>
+        <div style="margin-top:12px;height:3px;background:#333;border-radius:2px;overflow:hidden;">
+          <div style="height:100%;width:73%;background:#25D366;border-radius:2px;"></div>
+        </div>
+      </div>
+
+      <div class="dash-card reveal" style="transition-delay:.2s;">
+        <div class="dash-num" data-counter="99" data-suffix="%" id="d3">0%</div>
+        <div class="dash-label" data-t="d3_lbl">response rate</div>
+        <div style="margin-top:12px;height:3px;background:#333;border-radius:2px;overflow:hidden;">
+          <div style="height:100%;width:99%;background:#25D366;border-radius:2px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TESTIMONIAL ══════════════════ -->
+<section style="max-width:700px;margin:0 auto;text-align:center;">
+  <div class="reveal">
+    <p style="font-size:clamp(22px,3vw,36px);font-weight:700;line-height:1.4;letter-spacing:-.5px;margin-bottom:32px;" data-t="quote">
+      "I used to miss 6-8 calls a day during cuts. Now the AI handles everything — I checked and it booked 31 appointments last week while I worked."
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:14px;">
+      <div style="width:48px;height:48px;background:#111;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">M</div>
+      <div style="text-align:left;">
+        <div style="font-weight:700;font-size:15px;">Marcus T.</div>
+        <div style="font-size:13px;color:#888;" data-t="quote_role">Owner, Elite Cuts — Miami</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PRICING ══════════════════ -->
+<section id="pricing" style="background:#fafafa;border-top:1px solid #f0f0f0;">
+  <div style="max-width:480px;margin:0 auto;text-align:center;">
+    <p class="section-label" data-t="price_label">Pricing</p>
+    <h2 style="font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-1.5px;margin-bottom:48px;" data-t="price_title">Simple pricing.</h2>
+    <div class="price-card reveal">
+      <div class="price-tag" data-t="price_amt">$49<span style="font-size:20px;font-weight:500;color:#aaa;">/mo</span></div>
+      <p style="font-size:14px;color:#888;margin-top:4px;margin-bottom:28px;" data-t="price_sub">Everything included · Cancel anytime</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px;text-align:left;">
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci1">WhatsApp AI booking agent</span></div>
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci2">Google Calendar integration</span></div>
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci3">Web booking page</span></div>
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci4">Appointment reminders</span></div>
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci5">Owner dashboard</span></div>
+        <div class="check-item"><div class="check-dot"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 5-5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span data-t="ci7">Google review follow-ups</span></div>
+      </div>
+      <button style="width:100%;background:#111;color:#fff;border:none;border-radius:100px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;" data-t="price_cta">Start 14-day free trial →</button>
+      <p style="font-size:13px;color:#aaa;margin-top:12px;" data-t="price_fine">No credit card required</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<div class="cta-section">
+  <h2 style="font-size:clamp(32px,5vw,64px);font-weight:900;letter-spacing:-2px;margin-bottom:16px;" data-t="cta_title">Ready to stop missing bookings?</h2>
+  <p style="font-size:18px;color:#888;margin-bottom:36px;" data-t="cta_sub">Join 800+ barbershops already on autopilot.</p>
+  <button style="background:#fff;color:#111;border:none;border-radius:100px;padding:18px 40px;font-size:16px;font-weight:800;cursor:pointer;" data-t="cta_btn">Get started free →</button>
+</div>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer style="padding:40px 24px;text-align:center;border-top:1px solid #f0f0f0;">
+  <p style="font-size:13px;color:#aaa;">✂ BarbershopAI &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; <span data-t="footer_tag">The AI receptionist for barbershops</span></p>
+</footer>
+
+
+<!-- ══════════════════ JAVASCRIPT ══════════════════ -->
+<script>
+// ──────────────────────────────────────────────────
+// TRANSLATIONS
+// ──────────────────────────────────────────────────
+const T = {
+  en: {
+    nav_how:'How it works', nav_feat:'Features', nav_price:'Pricing', nav_start:'Start free →',
+    hero_label:'WhatsApp AI for barbershops',
+    hero_sub:'Clients text your WhatsApp number. The AI books them instantly, sends reminders, and syncs to your calendar. You just show up and cut.',
+    hero_cta1:'Start free — 14 days', hero_cta2:'See how it works ↓', hero_fine:'No credit card · Setup in 10 min · Cancel anytime',
+    phone_name:'Elite Cuts', phone_status:'AI Receptionist · online',
+    ba_label:'The difference', ba_title:'Two realities.', ba_sub:'One choice.',
+    ba_before_lbl:'WITHOUT AI', ba_after_lbl:'BARBERSHOPAI',
+    ba_log_lbl:'Recent activity', ba_book_feed:'Booking feed',
+    ba_missed_lbl:'Missed calls / week', ba_noshow_lbl:'No-show rate',
+    ba_rev_lost:'Revenue lost / month',
+    ba_bookings_lbl:'Bookings this week', ba_response_lbl:'Answer rate',
+    ba_rev_earned:'Revenue this month',
+    stat1:'shops powered', stat2:'booking answer rate', stat3:'avg booking time', stat4:'always on',
+    clock_label:'Always available', clock_title:'Books while you sleep.', clock_sub:'Your AI receptionist never clocks out. Clients in different time zones, late-night scrollers, early risers — every message gets an instant response.',
+    how_label:'How it works', how_title:'Three steps, zero effort.',
+    how_s1_title:'Client texts your number', how_s1_sub:'Via WhatsApp — no app download, no login. Just a message like "Hey, can I book a haircut Saturday?"',
+    how_s2_title:'AI handles everything', how_s2_sub:'Checks availability, asks for preferences, confirms the booking — all in under 2 minutes.',
+    how_s3_title:'Shows up in your calendar', how_s3_sub:'Google Calendar gets updated instantly. Client gets a reminder 1 hour before. You just cut.',
+    rain_label:'Live bookings', rain_title:'Bookings pouring in.', rain_sub:'Watch real bookings roll in across all shops on the platform.', rain_stat:'bookings handled today',
+    feat_label:'Everything included', feat_title:'Your 24/7 receptionist.',
+    f1_title:'Google Review follow-ups', f1_sub:'Automatically sends a review link after each visit. More 5-star reviews on autopilot.',
+    f2_title:'Owner dashboard', f2_sub:'Today\'s bookings, full conversation history, settings — all in one clean dashboard.',
+    f3_title:'Web booking page', f3_sub:'A public /book link for your Instagram bio, Google profile, or website. No app needed.',
+    f4_title:'Automatic reminders', f4_sub:'WhatsApp reminder sent 1 hour before each appointment. Dramatically cuts no-shows.',
+    f5_title:'Google Calendar sync', f5_sub:'Every booking lands in Google Calendar. Your barbers see their live schedule instantly.',
+    f6_title:'WhatsApp AI agent', f6_sub:'Books, reschedules, cancels — handles the full conversation intelligently in any language.',
+    dash_label:'Real results', dash_title:'Numbers that speak.',
+    d1_lbl:'bookings this month', d2_lbl:'revenue generated', d3_lbl:'response rate',
+    quote:'"I used to miss 6-8 calls a day during cuts. Now the AI handles everything — I checked and it booked 31 appointments last week while I worked."',
+    quote_role:'Owner, Elite Cuts — Miami',
+    price_label:'Pricing', price_title:'Simple pricing.', price_amt:'$49', price_sub:'Everything included · Cancel anytime',
+    ci1:'WhatsApp AI booking agent', ci2:'Google Calendar integration', ci3:'Web booking page',
+    ci4:'Appointment reminders', ci5:'Owner dashboard', ci6:'Google review follow-ups',
+    price_cta:'Start 14-day free trial →', price_fine:'No credit card required',
+    cta_title:'Ready to stop missing bookings?', cta_sub:'Join 800+ barbershops already on autopilot.', cta_btn:'Get started free →',
+    footer_tag:'The AI receptionist for barbershops',
+    chat_client1:'Hey! Can I get a haircut Saturday?',
+    chat_ai1:'Hi! 👋 Of course. Saturday I have 9am, 10:30am, 1pm, and 3pm free. Any barber preference?',
+    chat_client2:'Marcus at 1pm please 🙏',
+    chat_ai2:'✅ Done! Saturday 1:00pm — Haircut with Marcus.\n\nYou\'ll get a reminder 1hr before. See you Saturday! ✂️',
+  },
+  es: {
+    nav_how:'Cómo funciona', nav_feat:'Características', nav_price:'Precios', nav_start:'Comenzar gratis →',
+    hero_label:'IA para barberías vía WhatsApp',
+    hero_sub:'Los clientes escriben a tu número de WhatsApp. La IA los agenda al instante, envía recordatorios y sincroniza con tu calendario. Tú solo llegas y cortas.',
+    hero_cta1:'Gratis 14 días', hero_cta2:'Ver cómo funciona ↓', hero_fine:'Sin tarjeta · Listo en 10 min · Cancela cuando quieras',
+    phone_name:'Elite Cuts', phone_status:'Recepcionista IA · en línea',
+    ba_label:'La diferencia', ba_title:'Dos realidades.', ba_sub:'Una elección.',
+    ba_before_lbl:'SIN IA', ba_after_lbl:'BARBERSHOPAI',
+    ba_log_lbl:'Actividad reciente', ba_book_feed:'Feed de citas',
+    ba_missed_lbl:'Llamadas perdidas / semana', ba_noshow_lbl:'Tasa de no-shows',
+    ba_rev_lost:'Ingresos perdidos / mes',
+    ba_bookings_lbl:'Citas esta semana', ba_response_lbl:'Tasa de respuesta',
+    ba_rev_earned:'Ingresos este mes',
+    stat1:'barberías activas', stat2:'tasa de respuesta', stat3:'tiempo promedio de reserva', stat4:'siempre activo',
+    clock_label:'Siempre disponible', clock_title:'Agenda mientras duermes.', clock_sub:'Tu recepcionista de IA nunca descansa. Clientes en otras zonas horarias, noctámbulos, madrugadores — cada mensaje recibe una respuesta instantánea.',
+    how_label:'Cómo funciona', how_title:'Tres pasos, cero esfuerzo.',
+    how_s1_title:'El cliente escribe tu número', how_s1_sub:'Por WhatsApp — sin descargar apps, sin registrarse. Solo un mensaje como "¿Puedo agendar para el sábado?"',
+    how_s2_title:'La IA maneja todo', how_s2_sub:'Revisa disponibilidad, pregunta preferencias, confirma la cita — todo en menos de 2 minutos.',
+    how_s3_title:'Aparece en tu calendario', how_s3_sub:'Google Calendar se actualiza al instante. El cliente recibe un recordatorio 1 hora antes. Tú solo cortas.',
+    rain_label:'Reservas en vivo', rain_title:'Citas llegando sin parar.', rain_sub:'Ve cómo llegan reservas reales en todas las barberías de la plataforma.', rain_stat:'citas gestionadas hoy',
+    feat_label:'Todo incluido', feat_title:'Tu recepcionista 24/7.',
+    f1_title:'Solicitudes de reseña en Google', f1_sub:'Envía automáticamente un enlace de reseña después de cada visita. Más 5 estrellas en piloto automático.',
+    f2_title:'Panel del dueño', f2_sub:'Citas de hoy, historial de conversaciones, ajustes — todo en un panel limpio.',
+    f3_title:'Página de reservas web', f3_sub:'Un enlace /book para tu bio de Instagram, perfil de Google o sitio web. Sin apps.',
+    f4_title:'Recordatorios automáticos', f4_sub:'Recordatorio por WhatsApp 1 hora antes de cada cita. Reduce drasticamente los no-shows.',
+    f5_title:'Sincronización con Google Calendar', f5_sub:'Cada reserva entra a Google Calendar. Tus barberos ven su agenda en vivo al instante.',
+    f6_title:'Agente IA en WhatsApp', f6_sub:'Agenda, reagenda, cancela — maneja la conversación completa en cualquier idioma.',
+    dash_label:'Resultados reales', dash_title:'Números que hablan.',
+    d1_lbl:'citas este mes', d2_lbl:'ingresos generados', d3_lbl:'tasa de respuesta',
+    quote:'"Antes perdía 6-8 llamadas al día durante cortes. Ahora la IA maneja todo — revisé y agendó 31 citas la semana pasada mientras yo trabajaba."',
+    quote_role:'Dueño, Elite Cuts — Miami',
+    price_label:'Precios', price_title:'Precio simple.', price_amt:'$49', price_sub:'Todo incluido · Cancela cuando quieras',
+    ci1:'Agente IA de reservas por WhatsApp', ci2:'Integración con Google Calendar', ci3:'Página de reservas web',
+    ci4:'Recordatorios de citas', ci5:'Panel del dueño', ci6:'Solicitudes de reseña en Google',
+    price_cta:'Comenzar 14 días gratis →', price_fine:'Sin tarjeta de crédito',
+    cta_title:'¿Listo para dejar de perder reservas?', cta_sub:'Únete a más de 800 barberías ya en piloto automático.', cta_btn:'Comenzar gratis →',
+    footer_tag:'El recepcionista de IA para barberías',
+    chat_client1:'¡Hola! ¿Puedo agendar un corte el sábado?',
+    chat_ai1:'¡Hola! 👋 Claro. El sábado tengo disponible 9am, 10:30am, 1pm y 3pm. ¿Tienes preferencia de barbero?',
+    chat_client2:'Con Marcus a la 1pm por favor 🙏',
+    chat_ai2:'✅ ¡Listo! Sábado 1:00pm — Corte con Marcus.\n\nTe enviaré un recordatorio 1hr antes. ¡Hasta el sábado! ✂️',
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  chatLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-es').classList.toggle('active', lang==='es');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const key = el.getAttribute('data-t');
+    if (T[lang][key] !== undefined) el.innerHTML = T[lang][key];
+  });
+  // Re-animate hero headline
+  buildHeroHeadline(lang);
+}
+
+// ──────────────────────────────────────────────────
+// ① KINETIC TYPOGRAPHY HERO
+// ──────────────────────────────────────────────────
+const heroLines = {
+  en: ['Clients text.', 'AI books.', 'You just cut.'],
+  es: ['Escriben.', 'La IA agenda.', 'Tú solo cortas.'],
+};
+
+function buildHeroHeadline(lang) {
+  const h1 = document.getElementById('hero-h1');
+  h1.innerHTML = '';
+  heroLines[lang].forEach((line, li) => {
+    const lineEl = document.createElement('div');
+    line.split(' ').forEach((word, wi) => {
+      const span = document.createElement('span');
+      span.className = 'kword';
+      span.textContent = word + ' ';
+      span.style.animationDelay = ((li * 3 + wi) * 0.12) + 's';
+      lineEl.appendChild(span);
+    });
+    h1.appendChild(lineEl);
+  });
+}
+buildHeroHeadline('en');
+
+// ──────────────────────────────────────────────────
+// ② ANIMATED CHAT (phone mockup)
+// ──────────────────────────────────────────────────
+let chatLang = 'en';
+let chatAbort = false;
+const chatArea = document.getElementById('chat-area');
+
+const chatScripts = {
+  en: [
+    { type:'wait', ms:600 },
+    { type:'msg', side:'left', text:"Hey! Can I get a haircut Saturday?" },
+    { type:'typing', ms:1200 },
+    { type:'msg', side:'right', text:"Hi! 👋 Of course. Saturday I have 9am, 10:30am, 1pm, and 3pm free. Barber preference?" },
+    { type:'wait', ms:800 },
+    { type:'msg', side:'left', text:"Marcus at 1pm please 🙏" },
+    { type:'typing', ms:900 },
+    { type:'msg', side:'right', text:"✅ Done! Saturday 1:00pm — Haircut with Marcus.\n\nReminder 1hr before. See you Saturday! ✂️" },
+    { type:'wait', ms:3000 },
+  ],
+  es: [
+    { type:'wait', ms:600 },
+    { type:'msg', side:'left', text:"¡Hola! ¿Puedo agendar un corte el sábado?" },
+    { type:'typing', ms:1200 },
+    { type:'msg', side:'right', text:"¡Hola! 👋 Claro. El sábado tengo 9am, 10:30am, 1pm y 3pm. ¿Preferencia de barbero?" },
+    { type:'wait', ms:800 },
+    { type:'msg', side:'left', text:"Con Marcus a la 1pm 🙏" },
+    { type:'typing', ms:900 },
+    { type:'msg', side:'right', text:"✅ ¡Listo! Sábado 1:00pm — Corte con Marcus.\n\n¡Recordatorio 1hr antes. Hasta el sábado! ✂️" },
+    { type:'wait', ms:3000 },
+  ]
+};
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function makeBubble(side, text) {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap';
+  wrap.style.display = 'flex';
+  wrap.style.justifyContent = side==='right' ? 'flex-end' : 'flex-start';
+  const bub = document.createElement('div');
+  bub.style.cssText = `max-width:80%;padding:8px 12px;border-radius:${side==='right'?'14px 14px 2px 14px':'14px 14px 14px 2px'};font-size:12.5px;line-height:1.5;white-space:pre-line;background:${side==='right'?'#dcf8c6':'#fff'};box-shadow:0 1px 2px rgba(0,0,0,.1);`;
+  bub.textContent = text;
+  wrap.appendChild(bub);
+  return wrap;
+}
+
+function makeTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg-wrap';
+  wrap.style.cssText = 'display:flex;justify-content:flex-start;';
+  wrap.innerHTML = `<div style="background:#fff;border-radius:14px 14px 14px 2px;padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.1);display:flex;gap:4px;align-items:center;"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>`;
+  return wrap;
+}
+
+async function runChat() {
+  while (true) {
+    chatArea.innerHTML = '';
+    const script = chatScripts[chatLang];
+    let typingEl = null;
+    for (const step of script) {
+      if (step.type === 'wait') { await sleep(step.ms); continue; }
+      if (step.type === 'typing') {
+        typingEl = makeTyping();
+        chatArea.appendChild(typingEl);
+        chatArea.scrollTop = chatArea.scrollHeight;
+        await sleep(step.ms);
+        if(typingEl) { typingEl.remove(); typingEl = null; }
+        continue;
+      }
+      if (step.type === 'msg') {
+        const bub = makeBubble(step.side, step.text);
+        chatArea.appendChild(bub);
+        chatArea.scrollTop = chatArea.scrollHeight;
+        await sleep(200);
+      }
+    }
+  }
+}
+runChat();
+
+// ──────────────────────────────────────────────────
+// ③ BEFORE/AFTER LIVE DASHBOARD
+// ──────────────────────────────────────────────────
+function animateCount(el, target, prefix, suffix, duration) {
+  const start = performance.now();
+  (function frame(now){
+    const p = Math.min((now-start)/duration, 1);
+    const ease = 1-Math.pow(1-p,3);
+    el.textContent = prefix + Math.round(ease*target) + suffix;
+    if(p<1) requestAnimationFrame(frame);
+  })(start);
+}
+
+// SVG icons (no emoji)
+const iconMissed = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7 2 2 0 011.72 2v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.42 19.42 0 014.11 15a19.79 19.79 0 01-3.07-8.67A2 2 0 013.22 4h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg>`;
+const iconCheck = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><polyline points="20 6 9 17 4 12"/></svg>`;
+const iconClock = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+
+const missedData = [
+  {name:'Alex Rodriguez', time:'9:14am'}, {name:'Tyler Barnes', time:'10:02am'},
+  {name:'Devon Kim', time:'11:33am'}, {name:'Marcus Webb', time:'12:07pm'},
+  {name:'James Liu', time:'1:45pm'}, {name:'Carlos Reyes', time:'2:28pm'},
+  {name:'Noah Smith', time:'3:11pm'}, {name:'Luis Perez', time:'4:02pm'},
+];
+const bookingData = [
+  {name:'James W.', service:'Fade', barber:'Marcus', time:'2:00pm'},
+  {name:'Carlos M.', service:'Haircut + Beard', barber:'Jose', time:'3:30pm'},
+  {name:'Tyler B.', service:'Line Up', barber:'Anthony', time:'4:15pm'},
+  {name:'Devon K.', service:'Kids Cut', barber:'Miguel', time:'9:00am'},
+  {name:'Noah S.', service:'Fade', barber:'Marcus', time:'11:00am'},
+  {name:'Luis P.', service:'Haircut', barber:'Carlos', time:'1:30pm'},
+  {name:'Jamal T.', service:'Beard Trim', barber:'Jose', time:'10:30am'},
+  {name:'Alex R.', service:'Haircut', barber:'Anthony', time:'5:00pm'},
+];
+
+let baRunning = false, baIntervalM, baIntervalB, baIdxM = 0, baIdxB = 0;
+const MAX_LOG = 4;
+
+function addLogEntry(container, html) {
+  const el = document.createElement('div');
+  el.className = 'log-entry';
+  el.innerHTML = html;
+  container.appendChild(el);
+  if (container.children.length > MAX_LOG) {
+    const old = container.children[0];
+    old.classList.add('log-exit');
+    setTimeout(() => old.remove(), 260);
+  }
+}
+
+function makeMissedEntry(d) {
+  return `<div style="display:flex;align-items:flex-start;gap:9px;padding:7px 9px;background:#fef7f7;border-radius:7px;border-left:2.5px solid #ef4444;">
+    ${iconMissed}
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:12.5px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name}</div>
+      <div style="font-size:11px;color:#aaa;display:flex;align-items:center;gap:3px;">${iconClock.replace('currentColor','#bbb')} ${d.time}</div>
+    </div>
+    <span style="font-size:9.5px;font-weight:800;color:#ef4444;background:#fee2e2;padding:2px 7px;border-radius:4px;white-space:nowrap;flex-shrink:0;">MISSED</span>
+  </div>`;
+}
+
+function makeBookingEntry(d) {
+  return `<div style="display:flex;align-items:flex-start;gap:9px;padding:7px 9px;background:#0a1a0a;border-radius:7px;border-left:2.5px solid #25D366;">
+    ${iconCheck}
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${d.name} · ${d.service}</div>
+      <div style="font-size:11px;color:#444;display:flex;align-items:center;gap:3px;">${iconClock.replace('currentColor','#555')} ${d.barber} · ${d.time}</div>
+    </div>
+    <span style="font-size:9.5px;font-weight:800;color:#25D366;background:rgba(37,211,102,.15);padding:2px 7px;border-radius:4px;white-space:nowrap;flex-shrink:0;">CONFIRMED</span>
+  </div>`;
+}
+
+function startBADashboard() {
+  if (baRunning) return;
+  baRunning = true;
+  const mLog = document.getElementById('missed-log');
+  const bLog = document.getElementById('booking-log');
+  if (!mLog || !bLog) return;
+
+  // Seed with 2 initial entries each
+  for (let i = 0; i < 2; i++) {
+    addLogEntry(mLog, makeMissedEntry(missedData[(baIdxM++) % missedData.length]));
+    addLogEntry(bLog, makeBookingEntry(bookingData[(baIdxB++) % bookingData.length]));
+  }
+
+  baIntervalM = setInterval(() => {
+    addLogEntry(mLog, makeMissedEntry(missedData[(baIdxM++) % missedData.length]));
+  }, 3200);
+
+  baIntervalB = setInterval(() => {
+    addLogEntry(bLog, makeBookingEntry(bookingData[(baIdxB++) % bookingData.length]));
+  }, 2100);
+
+  // Animate metric bars + counters
+  setTimeout(() => {
+    animateCount(document.getElementById('before-miss-num'), 23, '', '', 1600);
+    document.getElementById('before-miss-bar').style.width = '88%';
+    animateCount(document.getElementById('before-noshow-num'), 35, '', '%', 1600);
+    document.getElementById('before-noshow-bar').style.width = '35%';
+    animateCount(document.getElementById('after-book-num'), 147, '', '', 1600);
+    document.getElementById('after-book-bar').style.width = '92%';
+    animateCount(document.getElementById('after-resp-num'), 99, '', '%', 1600);
+    document.getElementById('after-resp-bar').style.width = '99%';
+  }, 300);
+}
+
+function stopBADashboard() {
+  baRunning = false;
+  clearInterval(baIntervalM);
+  clearInterval(baIntervalB);
+}
+
+// ──────────────────────────────────────────────────
+// ④ SVG CLOCK
+// ──────────────────────────────────────────────────
+let clockDeg = 0;
+(function tickClock(){
+  clockDeg += 0.9;
+  const hEl = document.getElementById('c-hour');
+  const mEl = document.getElementById('c-min');
+  const sEl = document.getElementById('c-sec');
+  if(hEl){ hEl.setAttribute('transform',`rotate(${clockDeg},110,110)`); }
+  if(mEl){ mEl.setAttribute('transform',`rotate(${clockDeg*12},110,110)`); }
+  if(sEl){ sEl.setAttribute('transform',`rotate(${clockDeg*60},110,110)`); }
+  requestAnimationFrame(tickClock);
+})();
+
+// Day timeline
+const timelineSlots = [
+  { label:'12am', pct:5 }, { label:'6am', pct:20 }, { label:'9am', pct:55 },
+  { label:'12pm', pct:80 }, { label:'3pm', pct:95 }, { label:'6pm', pct:70 },
+  { label:'9pm', pct:40 }, { label:'12am', pct:15 },
+];
+const tlEl = document.getElementById('timeline');
+timelineSlots.forEach(s => {
+  const row = document.createElement('div');
+  row.className = 'timeline-slot';
+  row.innerHTML = `<span style="font-size:12px;color:#aaa;width:38px;flex-shrink:0;">${s.label}</span><div style="flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;"><div style="height:100%;width:${s.pct}%;background:#111;border-radius:4px;transition:width 1s;"></div></div><span style="font-size:11px;color:#aaa;width:28px;text-align:right;">${s.pct}%</span>`;
+  tlEl.appendChild(row);
+});
+
+// ──────────────────────────────────────────────────
+// ⑤ NOTIFICATION RAIN
+// ──────────────────────────────────────────────────
+const names = ['James W.','Carlos M.','Tyler B.','Miguel R.','Devon K.','Jamal T.','Luis P.','Noah S.'];
+const services = ['Haircut','Haircut + Beard','Fade','Beard Trim','Kids Cut','Line Up'];
+const barbers = ['Marcus','Carlos','Miguel','Jose','Anthony'];
+const times = ['9:00am','9:30am','10:00am','11:00am','1:00pm','2:30pm','4:00pm'];
+let rainCounter = 0;
+let rainInterval = null;
+const rainContainer = document.getElementById('rain-container');
+const rainEl = document.getElementById('rain-counter');
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function spawnCard(){
+  const containerW = rainContainer.offsetWidth || 400;
+  const x = 20 + Math.random()*(containerW - 280);
+  const dur = 3.5 + Math.random()*2;
+  const card = document.createElement('div');
+  card.className = 'rain-card';
+  card.style.cssText = `left:${x}px;animation-duration:${dur}s;`;
+  card.innerHTML = `<div style="background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:14px 18px;width:240px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:13px;font-weight:700;color:#111;">${rand(names)}</span>
+      <span style="font-size:11px;color:#25D366;font-weight:700;">✓ Booked</span>
+    </div>
+    <div style="font-size:12px;color:#555;">${rand(services)} · ${rand(barbers)}</div>
+    <div style="font-size:12px;color:#888;margin-top:2px;">${rand(times)} · via WhatsApp</div>
+  </div>`;
+  rainContainer.appendChild(card);
+  rainCounter++;
+  rainEl.textContent = rainCounter.toLocaleString();
+  setTimeout(()=>card.remove(), (dur+0.2)*1000);
+}
+
+// ──────────────────────────────────────────────────
+// INTERSECTION OBSERVER — trigger everything
+// ──────────────────────────────────────────────────
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const el = entry.target;
+
+    // Scroll reveal
+    if(el.classList.contains('reveal')) {
+      el.classList.toggle('in', entry.isIntersecting);
+    }
+
+    // Stats counters
+    if(el.classList.contains('stat-num') && entry.isIntersecting && !el._counted) {
+      el._counted = true;
+      animateCount(el, +el.dataset.counter, '', el.dataset.suffix, 1800);
+    }
+
+    // Before/After dashboard
+    if(el.id==='before-after') {
+      if(entry.isIntersecting) startBADashboard();
+      else stopBADashboard();
+    }
+
+    // Dashboard counters
+    if(el.id==='d1' && entry.isIntersecting && !el._counted) {
+      el._counted=true; animateCount(el,1847,'','',1800);
+    }
+    if(el.id==='d2' && entry.isIntersecting && !el._counted) {
+      el._counted=true; animateCount(el,94,'$','k',1800);
+    }
+    if(el.id==='d3' && entry.isIntersecting && !el._counted) {
+      el._counted=true; animateCount(el,99,'','%',1800);
+    }
+
+    // Notification rain start/stop
+    if(el.id==='rain-section') {
+      if(entry.isIntersecting) {
+        if(!rainInterval) rainInterval = setInterval(spawnCard, 700);
+        spawnCard(); spawnCard();
+      } else {
+        clearInterval(rainInterval);
+        rainInterval = null;
+      }
+    }
+  });
+}, { threshold:0.2 });
+
+// Observe everything
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.stat-num').forEach(el=>io.observe(el));
+document.getElementById('before-after') && io.observe(document.getElementById('before-after'));
+document.getElementById('rain-section') && io.observe(document.getElementById('rain-section'));
+['d1','d2','d3'].forEach(id=>{ const el=document.getElementById(id); if(el)io.observe(el); });
+
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ELEVENLABS VOICE WIDGET
+     Replace AGENT_ID below with your actual agent ID from elevenlabs.io.
+     For production, swap `agent-id` for `signed-url="/api/elevenlabs/token"`
+     so your agent ID stays server-side.
+     ════════════════════════════════════════════════════════════════════ -->
+<script src="https://unpkg.com/@11labs/convai-widget/dist/convai-widget.js" type="module"></script>
+
+<!-- Floating call button shell — ElevenLabs widget replaces the inner icon -->
+<div id="voice-fab" style="
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  display:flex; align-items:center; gap:12px;
+">
+  <!-- Tooltip label (hides once session starts) -->
+  <div id="voice-label" style="
+    background:#111; color:#fff; font-size:13px; font-weight:600;
+    padding:8px 14px; border-radius:100px; white-space:nowrap;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);
+    transition:opacity .3s; pointer-events:none;
+  ">Talk to AI receptionist</div>
+
+  <!-- ElevenLabs widget — swaps to your signed-url endpoint once deployed -->
+  <elevenlabs-convai
+    agent-id="REPLACE_WITH_YOUR_AGENT_ID"
+    style="--11labs-button-radius:100px; --11labs-button-bg:#25D366; --11labs-button-color:#fff;"
+  ></elevenlabs-convai>
+</div>
+
+<script>
+// Hide the label once the user starts a conversation
+document.addEventListener('elevenlabs-convai:call-started', function() {
+  var lbl = document.getElementById('voice-label');
+  if (lbl) lbl.style.opacity = '0';
+});
+document.addEventListener('elevenlabs-convai:call-ended', function() {
+  var lbl = document.getElementById('voice-label');
+  if (lbl) lbl.style.opacity = '1';
+});
+</script>
+</body>
+</html>

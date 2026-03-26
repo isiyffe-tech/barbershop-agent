@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbershop AI — Book smarter. Cut better.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-6 flex items-center justify-between h-14">
+      <span class="font-semibold tracking-tight text-sm">✂ BarbershopAI</span>
+      <div class="hidden md:flex items-center gap-8 text-sm text-gray-500">
+        <a href="#features" class="hover:text-gray-900 transition">Features</a>
+        <a href="#pricing" class="hover:text-gray-900 transition">Pricing</a>
+        <a href="/dashboard/login" class="hover:text-gray-900 transition">Sign in</a>
+      </div>
+      <a href="/dashboard/signup" class="bg-gray-900 text-white text-xs font-medium px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+        Get started free →
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-36 pb-20 px-6 max-w-3xl mx-auto text-center">
+    <p class="text-xs font-medium text-gray-400 uppercase tracking-widest mb-8">AI-powered booking for barbershops</p>
+    <h1 class="text-5xl md:text-6xl font-semibold leading-tight tracking-tight mb-6 text-gray-900">
+      Your AI receptionist.<br>Available 24/7.
+    </h1>
+    <p class="text-gray-500 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
+      Clients book via WhatsApp. Appointments sync to Google Calendar.
+      You focus on cutting hair — we handle the rest.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="/dashboard/signup" class="bg-gray-900 text-white font-medium px-6 py-3 rounded-lg text-sm hover:bg-gray-700 transition">
+        Start free trial
+      </a>
+      <a href="#features" class="border border-gray-200 text-gray-600 font-medium px-6 py-3 rounded-lg text-sm hover:bg-gray-50 transition">
+        See features
+      </a>
+    </div>
+    <p class="text-gray-400 text-xs mt-5">14-day free trial · No credit card required · Setup in 10 min</p>
+  </section>
+
+  <!-- SOCIAL PROOF BAR -->
+  <section class="border-y border-gray-100 py-8 px-6 bg-gray-50">
+    <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-12 text-center">
+      <div>
+        <p class="text-2xl font-semibold">500+</p>
+        <p class="text-xs text-gray-400 mt-0.5">Shops using BarbershopAI</p>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold">120k+</p>
+        <p class="text-xs text-gray-400 mt-0.5">Appointments booked</p>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold">98%</p>
+        <p class="text-xs text-gray-400 mt-0.5">Messages answered instantly</p>
+      </div>
+      <div>
+        <p class="text-2xl font-semibold">4.9★</p>
+        <p class="text-xs text-gray-400 mt-0.5">Average shop rating</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-24 px-6 max-w-5xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-xs text-gray-400 uppercase tracking-widest font-medium mb-3">How it helps</p>
+      <h2 class="text-3xl font-semibold tracking-tight">Everything you need. Nothing you don't.</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">💬</div>
+        <h3 class="font-semibold mb-2 text-sm">AI on WhatsApp</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Clients message your number. The AI responds instantly, checks availability, and books — even at 2am.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">📅</div>
+        <h3 class="font-semibold mb-2 text-sm">Calendar sync</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Every booking hits Google Calendar automatically. Your barbers always know what's next.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">🔗</div>
+        <h3 class="font-semibold mb-2 text-sm">Web booking link</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Share your link on Instagram or your website. Clients book in 60 seconds from any device.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">🔔</div>
+        <h3 class="font-semibold mb-2 text-sm">Automatic reminders</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Clients get a WhatsApp reminder 1 hour before. No-shows drop dramatically.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">📊</div>
+        <h3 class="font-semibold mb-2 text-sm">Owner dashboard</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">See today's appointments, read every conversation, and manage settings from one clean screen.</p>
+      </div>
+      <div class="p-6 rounded-xl border border-gray-100 hover:border-gray-200 transition">
+        <div class="w-9 h-9 bg-gray-100 rounded-lg flex items-center justify-center text-base mb-4">✂</div>
+        <h3 class="font-semibold mb-2 text-sm">Multi-barber support</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Add all your barbers. Clients pick who they want — or let the AI assign the next available.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="py-20 px-6 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-2xl mx-auto text-center">
+      <p class="text-2xl font-medium text-gray-800 leading-relaxed mb-6">
+        "I used to miss 10+ booking requests every week from late-night texts. Now the AI handles
+        everything and my calendar fills itself."
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-sm font-medium text-gray-600">CM</div>
+        <div class="text-left">
+          <p class="text-sm font-medium">Carlos M.</p>
+          <p class="text-xs text-gray-400">Owner, Elite Cuts — Miami, FL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 px-6 max-w-sm mx-auto text-center">
+    <p class="text-xs text-gray-400 uppercase tracking-widest font-medium mb-3">Pricing</p>
+    <h2 class="text-3xl font-semibold tracking-tight mb-10">Simple pricing.</h2>
+    <div class="border border-gray-200 rounded-2xl p-8">
+      <p class="text-5xl font-semibold mb-1">$49<span class="text-lg text-gray-400 font-normal">/mo</span></p>
+      <p class="text-gray-400 text-xs mb-8">per shop · cancel anytime</p>
+      <ul class="space-y-3 text-sm text-gray-600 text-left mb-8">
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> WhatsApp AI agent</li>
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> Google Calendar sync</li>
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> Web booking page</li>
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> Owner dashboard</li>
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> Appointment reminders</li>
+        <li class="flex gap-2"><span class="text-gray-900">✓</span> Unlimited barbers</li>
+      </ul>
+      <a href="/dashboard/signup" class="block bg-gray-900 text-white font-medium py-3 rounded-lg text-sm hover:bg-gray-700 transition">
+        Start 14-day free trial
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-100 py-8 px-6 text-center text-gray-400 text-xs">
+    <p>✂ BarbershopAI &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp;
+      <a href="/dashboard/login" class="hover:text-gray-600">Sign in</a>
+    </p>
+  </footer>
+
+</body>
+</html>

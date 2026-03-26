@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Shop — Barbershop AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen py-12">
+
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 w-full max-w-lg p-8">
+    <div class="mb-6">
+      <p class="text-2xl font-bold">✂ Create your shop</p>
+      <p class="text-sm text-gray-500 mt-1">14-day free trial · no credit card required</p>
+    </div>
+
+    {% if error %}
+    <div class="mb-4 bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/dashboard/signup" class="space-y-5">
+
+      <fieldset>
+        <legend class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Shop info</legend>
+        <div class="space-y-4">
+          <div>
+            <label for="shop_name" class="block text-sm font-medium text-gray-700 mb-1">Shop name</label>
+            <input id="shop_name" name="shop_name" type="text" required autofocus
+                   value="{{ prev.shop_name if prev else '' }}"
+                   placeholder="Carlos Barbershop"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="open_hour" class="block text-sm font-medium text-gray-700 mb-1">Opens at</label>
+              <select id="open_hour" name="open_hour"
+                      class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+                {% for h in range(6, 14) %}
+                <option value="{{ h }}" {% if prev and prev.open_hour == h %}selected{% elif not prev and h == 9 %}selected{% endif %}>
+                  {{ "%d:00 %s" % (h if h <= 12 else h - 12, "AM" if h < 12 else "PM") }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="close_hour" class="block text-sm font-medium text-gray-700 mb-1">Closes at</label>
+              <select id="close_hour" name="close_hour"
+                      class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+                {% for h in range(14, 24) %}
+                <option value="{{ h }}" {% if prev and prev.close_hour == h %}selected{% elif not prev and h == 18 %}selected{% endif %}>
+                  {{ "%d:00 %s" % (h if h <= 12 else h - 12, "AM" if h < 12 else "PM") }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="timezone" class="block text-sm font-medium text-gray-700 mb-1">Timezone</label>
+            <select id="timezone" name="timezone"
+                    class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+              {% for tz in timezones %}
+              <option value="{{ tz }}" {% if prev and prev.timezone == tz %}selected{% elif not prev and tz == 'America/New_York' %}selected{% endif %}>{{ tz }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div>
+            <label for="barbers" class="block text-sm font-medium text-gray-700 mb-1">Barbers</label>
+            <input id="barbers" name="barbers" type="text" required
+                   value="{{ prev.barbers if prev else '' }}"
+                   placeholder="Carlos, Miguel, Jose"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+            <p class="text-xs text-gray-400 mt-1">Comma-separated names</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pt-2">
+        <legend class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Your account</legend>
+        <div class="space-y-4">
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input id="email" name="email" type="email" required
+                   value="{{ prev.email if prev else '' }}"
+                   placeholder="owner@example.com"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+          </div>
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input id="password" name="password" type="password" required minlength="8"
+                   placeholder="At least 8 characters"
+                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit"
+              class="w-full bg-gray-900 text-white rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-gray-700 transition mt-2">
+        Start free trial
+      </button>
+    </form>
+
+    <p class="text-center text-xs text-gray-400 mt-5">
+      Already have an account?
+      <a href="/dashboard/login" class="text-gray-700 hover:underline font-medium">Sign in</a>
+    </p>
+  </div>
+
+</body>
+</html>

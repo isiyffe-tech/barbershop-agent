@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Billing{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+
+  <h1 class="text-2xl font-bold mb-1">Billing</h1>
+  <p class="text-sm text-gray-500 mb-6">Manage your subscription</p>
+
+  <!-- Success banner -->
+  {% if success %}
+  <div class="mb-6 bg-green-50 border border-green-200 text-green-800 rounded-xl px-5 py-4 text-sm font-medium">
+    ✓ Subscription activated! Your shop is live.
+  </div>
+  {% endif %}
+
+  {% if error %}
+  <div class="mb-6 bg-red-50 border border-red-200 text-red-700 rounded-xl px-5 py-4 text-sm">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <!-- Current status banner -->
+  {% if shop.subscription_status == 'active' %}
+  <div class="mb-8 bg-gray-900 text-white rounded-2xl px-6 py-5 flex items-center justify-between">
+    <div>
+      <p class="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Current Plan</p>
+      <p class="text-lg font-bold">
+        {% if shop.subscription_tier %}
+          {{ tiers[shop.subscription_tier].name }} — ${{ tiers[shop.subscription_tier].price }}/mo
+        {% else %}
+          Active
+        {% endif %}
+      </p>
+    </div>
+    <form method="post" action="/dashboard/billing/portal">
+      <button type="submit"
+              class="bg-white text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold hover:bg-gray-100 transition">
+        Manage Subscription
+      </button>
+    </form>
+  </div>
+
+  {% elif shop.subscription_status == 'trialing' %}
+  <div class="mb-8 bg-blue-50 border border-blue-200 rounded-2xl px-6 py-5">
+    <p class="text-sm font-semibold text-blue-900">
+      {% if days_remaining is not none and days_remaining > 0 %}
+        🎉 Free trial — {{ days_remaining }} day{% if days_remaining != 1 %}s{% endif %} remaining
+      {% elif days_remaining == 0 %}
+        ⚠ Your trial expires today. Subscribe to keep your shop running.
+      {% else %}
+        ⚠ Your trial has ended. Subscribe to restore access.
+      {% endif %}
+    </p>
+    <p class="text-xs text-blue-700 mt-1">Choose a plan below — no hidden fees, cancel anytime.</p>
+  </div>
+
+  {% elif shop.subscription_status == 'past_due' %}
+  <div class="mb-8 bg-amber-50 border border-amber-300 rounded-2xl px-6 py-5 flex items-center justify-between">
+    <div>
+      <p class="text-sm font-semibold text-amber-900">⚠ Payment failed — your shop is paused</p>
+      <p class="text-xs text-amber-700 mt-1">Update your payment method to restore service.</p>
+    </div>
+    <form method="post" action="/dashboard/billing/portal">
+      <button type="submit"
+              class="bg-amber-600 text-white rounded-lg px-4 py-2 text-sm font-semibold hover:bg-amber-700 transition">
+        Fix Payment
+      </button>
+    </form>
+  </div>
+
+  {% else %}
+  <div class="mb-8 bg-red-50 border border-red-200 rounded-2xl px-6 py-5">
+    <p class="text-sm font-semibold text-red-900">Your subscription has ended. Subscribe to reactivate your shop.</p>
+  </div>
+  {% endif %}
+
+  <!-- Pricing cards — shown when not active, or always for reference -->
+  {% if shop.subscription_status != 'active' %}
+  <h2 class="text-base font-semibold text-gray-700 mb-4">Choose a Plan</h2>
+  <div class="grid grid-cols-3 gap-4">
+    {% for tier_key, tier in tiers.items() %}
+    <div class="bg-white border rounded-2xl p-5 flex flex-col
+                {% if tier_key == 'pro' %}border-gray-900 ring-1 ring-gray-900{% else %}border-gray-200{% endif %}">
+      {% if tier_key == 'pro' %}
+      <span class="inline-block text-xs font-bold text-gray-900 bg-gray-100 rounded-full px-2.5 py-0.5 mb-3 self-start">
+        Most Popular
+      </span>
+      {% endif %}
+      <p class="font-bold text-lg">{{ tier.name }}</p>
+      <p class="text-gray-500 text-xs mt-0.5 mb-3">{{ tier.description }}</p>
+      <p class="text-3xl font-bold text-gray-900 mb-1">${{ tier.price }}</p>
+      <p class="text-xs text-gray-400 mb-5">/month</p>
+      <ul class="space-y-1.5 flex-1 mb-5">
+        {% for feature in tier.features %}
+        <li class="text-sm text-gray-600 flex items-start gap-1.5">
+          <span class="text-green-500 mt-0.5">✓</span> {{ feature }}
+        </li>
+        {% endfor %}
+      </ul>
+      <form method="post" action="/dashboard/billing/checkout">
+        <input type="hidden" name="tier" value="{{ tier_key }}">
+        <button type="submit"
+                class="w-full rounded-lg py-2 text-sm font-semibold transition
+                       {% if tier_key == 'pro' %}
+                         bg-gray-900 text-white hover:bg-gray-700
+                       {% else %}
+                         bg-gray-100 text-gray-900 hover:bg-gray-200
+                       {% endif %}">
+          Subscribe
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

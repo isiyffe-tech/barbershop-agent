@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbershop AI — Your AI Receptionist, 24/7</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Space Grotesk', sans-serif; }
+    .neon { color: #39FF14; }
+    .neon-border { border-color: #39FF14; }
+    .neon-bg { background-color: #39FF14; }
+    .glow { box-shadow: 0 0 20px rgba(57,255,20,0.4); }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 w-full z-50 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <div class="flex items-center gap-2">
+        <span class="text-xl font-bold tracking-tight">✂ <span class="neon">Barbershop</span>AI</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm text-zinc-400">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#how" class="hover:text-white transition">How it works</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </div>
+      <a href="/dashboard/signup" class="neon-bg text-black font-bold px-5 py-2 rounded text-sm hover:opacity-90 transition glow">
+        Start free trial
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-40 pb-28 px-6 text-center max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 border neon-border rounded-full px-4 py-1.5 text-xs neon font-medium mb-8">
+      <span class="w-2 h-2 rounded-full neon-bg animate-pulse inline-block"></span>
+      AI live on WhatsApp 24/7
+    </div>
+    <h1 class="text-6xl md:text-8xl font-extrabold leading-none tracking-tighter mb-6">
+      Stop losing<br><span class="neon">bookings</span><br>to missed calls.
+    </h1>
+    <p class="text-zinc-400 text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+      Barbershop AI answers every WhatsApp message, books appointments, sends reminders,
+      and syncs to Google Calendar — while you focus on the cut.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/dashboard/signup" class="neon-bg text-black font-bold px-8 py-4 rounded text-base hover:opacity-90 transition glow">
+        Start free — 14 days
+      </a>
+      <a href="#how" class="border border-zinc-700 text-white px-8 py-4 rounded text-base hover:border-zinc-400 transition">
+        See how it works →
+      </a>
+    </div>
+    <p class="text-zinc-600 text-sm mt-6">No credit card. Setup in under 10 minutes.</p>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="border-y border-zinc-800 py-10 px-6">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
+      <div>
+        <p class="text-4xl font-extrabold neon">98%</p>
+        <p class="text-zinc-500 text-sm mt-1">Messages answered instantly</p>
+      </div>
+      <div>
+        <p class="text-4xl font-extrabold neon">500+</p>
+        <p class="text-zinc-500 text-sm mt-1">Active barbershops</p>
+      </div>
+      <div>
+        <p class="text-4xl font-extrabold neon">0</p>
+        <p class="text-zinc-500 text-sm mt-1">Missed bookings at 2am</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-24 px-6 max-w-6xl mx-auto">
+    <p class="text-xs font-bold neon uppercase tracking-widest mb-4 text-center">What you get</p>
+    <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 tracking-tight">
+      Everything your front desk<br>never did right.
+    </h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="border border-zinc-800 rounded-xl p-7 hover:border-zinc-600 transition">
+        <div class="text-3xl mb-4">💬</div>
+        <h3 class="text-xl font-bold mb-2">WhatsApp AI Agent</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Clients text your Twilio WhatsApp number. The AI books them, answers questions,
+          and handles reschedules — in their language, at any hour.
+        </p>
+      </div>
+      <div class="border border-zinc-800 rounded-xl p-7 hover:border-zinc-600 transition bg-zinc-900">
+        <div class="text-3xl mb-4">📅</div>
+        <h3 class="text-xl font-bold mb-2">Google Calendar Sync</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Every booking lands in Google Calendar automatically. Your barbers see their
+          schedule in real time — no double-booking, ever.
+        </p>
+      </div>
+      <div class="border border-zinc-800 rounded-xl p-7 hover:border-zinc-600 transition">
+        <div class="text-3xl mb-4">🔗</div>
+        <h3 class="text-xl font-bold mb-2">Web Booking Link</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Share your public link or embed it on Instagram. Clients pick a barber,
+          date, and time — done in 60 seconds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24 px-6 bg-zinc-900 border-y border-zinc-800">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-xs font-bold neon uppercase tracking-widest mb-4 text-center">Setup in minutes</p>
+      <h2 class="text-4xl font-extrabold text-center mb-16 tracking-tight">How it works</h2>
+      <div class="space-y-8">
+        <div class="flex gap-6 items-start">
+          <div class="w-10 h-10 neon-bg rounded flex items-center justify-center text-black font-extrabold flex-shrink-0">1</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Create your shop in 2 minutes</h3>
+            <p class="text-zinc-400 text-sm">Add your shop name, hours, timezone, and barbers. Start your free trial — no credit card.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start">
+          <div class="w-10 h-10 neon-bg rounded flex items-center justify-center text-black font-extrabold flex-shrink-0">2</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Connect WhatsApp + Google Calendar</h3>
+            <p class="text-zinc-400 text-sm">Link a Twilio WhatsApp number and your Google Calendar in Settings. Takes under 5 minutes.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start">
+          <div class="w-10 h-10 neon-bg rounded flex items-center justify-center text-black font-extrabold flex-shrink-0">3</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Share your number. Let AI handle the rest.</h3>
+            <p class="text-zinc-400 text-sm">Post your WhatsApp number on Instagram. Every DM and text gets answered instantly, 24/7.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 px-6 max-w-2xl mx-auto text-center">
+    <p class="text-xs font-bold neon uppercase tracking-widest mb-4">Pricing</p>
+    <h2 class="text-4xl font-extrabold mb-4 tracking-tight">One plan. No surprises.</h2>
+    <p class="text-zinc-400 mb-10">Everything included. Cancel anytime.</p>
+    <div class="border neon-border rounded-2xl p-10 bg-zinc-900 glow">
+      <p class="text-6xl font-extrabold neon mb-2">$49<span class="text-2xl text-zinc-400">/mo</span></p>
+      <p class="text-zinc-400 text-sm mb-8">per shop · billed monthly</p>
+      <ul class="text-left space-y-3 text-sm text-zinc-300 mb-10">
+        <li class="flex gap-3"><span class="neon">✓</span> Unlimited WhatsApp bookings</li>
+        <li class="flex gap-3"><span class="neon">✓</span> Google Calendar sync</li>
+        <li class="flex gap-3"><span class="neon">✓</span> Public web booking page</li>
+        <li class="flex gap-3"><span class="neon">✓</span> Owner dashboard + conversations</li>
+        <li class="flex gap-3"><span class="neon">✓</span> 1-hour reminder texts</li>
+        <li class="flex gap-3"><span class="neon">✓</span> Unlimited barbers</li>
+      </ul>
+      <a href="/dashboard/signup" class="block neon-bg text-black font-extrabold py-4 rounded text-base hover:opacity-90 transition glow">
+        Start your 14-day free trial
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-800 py-8 px-6 text-center text-zinc-600 text-sm">
+    <p>✂ BarbershopAI &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; Built for independent barbershops</p>
+  </footer>
+
+</body>
+</html>

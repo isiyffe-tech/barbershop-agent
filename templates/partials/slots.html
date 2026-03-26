@@ -1,0 +1,20 @@
+{% if slots %}
+<select name="time"
+        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gray-400">
+  <option value="">— pick a time —</option>
+  {% for slot in slots %}
+  <option value="{{ slot }}" {% if prev and prev.time == slot %}selected{% endif %}>
+    {% set parts = slot.split(':') %}
+    {% set h = parts[0]|int %}
+    {% set m = parts[1] %}
+    {{ "%d:%s %s" % (h if h <= 12 else h - 12, m, "AM" if h < 12 else "PM") }}
+  </option>
+  {% endfor %}
+</select>
+{% elif date %}
+<p class="text-sm text-amber-600 italic">No available slots for this date. Try another day.</p>
+<input type="hidden" name="time" value="">
+{% else %}
+<p class="text-sm text-gray-400 italic">Select a date to see available times</p>
+<input type="hidden" name="time" value="">
+{% endif %}

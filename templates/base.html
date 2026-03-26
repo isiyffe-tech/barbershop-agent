@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard{% endblock %} — {{ shop.name }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-56 bg-white border-r border-gray-200 flex flex-col flex-shrink-0">
+    <div class="px-5 py-5 border-b border-gray-100">
+      <p class="text-xs text-gray-400 uppercase tracking-widest mb-0.5">Dashboard</p>
+      <p class="font-bold text-base truncate">✂ {{ shop.name }}</p>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-0.5 text-sm">
+      <a href="/dashboard"
+         class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition
+                {% if active == 'bookings' %}bg-gray-100 text-gray-900 font-semibold{% endif %}">
+        <span>📅</span> Today's Bookings
+      </a>
+      <a href="/dashboard/conversations"
+         class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition
+                {% if active == 'conversations' %}bg-gray-100 text-gray-900 font-semibold{% endif %}">
+        <span>💬</span> Conversations
+      </a>
+      <a href="/dashboard/settings"
+         class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition
+                {% if active == 'settings' %}bg-gray-100 text-gray-900 font-semibold{% endif %}">
+        <span>⚙️</span> Settings
+      </a>
+      <a href="/dashboard/billing"
+         class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition
+                {% if active == 'billing' %}bg-gray-100 text-gray-900 font-semibold{% endif %}">
+        <span>💳</span> Billing
+      </a>
+    </nav>
+    <div class="px-5 py-4 border-t border-gray-100">
+      <a href="/dashboard/logout" class="text-xs text-gray-400 hover:text-gray-700 transition">Sign out</a>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="flex-1 overflow-y-auto">
+    <div class="p-8">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+</body>
+</html>

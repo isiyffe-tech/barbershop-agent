@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed — {{ shop.name }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 text-center">
+      <div class="text-5xl mb-4">🎉</div>
+      <h1 class="text-2xl font-bold mb-1">You're booked!</h1>
+      <p class="text-gray-500 text-sm mb-7">See you at {{ shop.name }}</p>
+
+      <div class="bg-gray-50 rounded-xl p-5 text-left space-y-3 text-sm mb-7">
+        <div class="flex justify-between">
+          <span class="text-gray-500">Service</span>
+          <span class="font-medium">{{ appt.service }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Barber</span>
+          <span class="font-medium">{{ appt.barber }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Date</span>
+          <span class="font-medium">{{ appt.date }}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-500">Time</span>
+          <span class="font-medium">{{ appt.time }} – {{ appt.end_time }}</span>
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-400 mb-6">
+        You'll receive a WhatsApp reminder 1 hour before your appointment.
+      </p>
+
+      <a href="/book/{{ shop.slug }}"
+         class="inline-block text-sm text-gray-500 hover:text-gray-900 hover:underline transition">
+        Book another appointment
+      </a>
+    </div>
+
+    <p class="text-center text-xs text-gray-400 mt-6">
+      Powered by <span class="font-medium text-gray-500">Barbershop AI</span>
+    </p>
+  </div>
+
+</body>
+</html>

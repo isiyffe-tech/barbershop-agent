@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+<div class="max-w-lg">
+
+  <h1 class="text-2xl font-bold mb-1">Settings</h1>
+  <p class="text-sm text-gray-500 mb-6">Update your shop configuration</p>
+
+  {% if shop.slug %}
+  <div class="mb-6 bg-blue-50 border border-blue-200 rounded-xl px-4 py-3">
+    <p class="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-1">Your booking link</p>
+    <div class="flex items-center gap-2">
+      <code class="text-sm text-blue-900 flex-1 truncate" id="booking-link">{{ request.base_url }}book/{{ shop.slug }}</code>
+      <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('booking-link').textContent);this.textContent='Copied!';"
+              class="text-xs bg-blue-700 text-white px-3 py-1 rounded-lg hover:bg-blue-800 transition flex-shrink-0">
+        Copy
+      </button>
+    </div>
+    <p class="text-xs text-blue-600 mt-1">Share this link or embed it on your website as an iframe.</p>
+  </div>
+  {% endif %}
+
+  {% if saved %}
+  <div class="mb-5 bg-green-50 border border-green-200 text-green-800 rounded-xl px-4 py-3 text-sm">
+    ✓ Settings saved.
+  </div>
+  {% endif %}
+
+  {% if error %}
+  <div class="mb-5 bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="post" action="/dashboard/settings"
+        class="bg-white border border-gray-200 rounded-2xl p-6 space-y-5">
+
+    <!-- Shop name -->
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Shop Name</label>
+      <input id="name" name="name" type="text" required value="{{ shop.name }}"
+             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                    focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+    </div>
+
+    <!-- Timezone -->
+    <div>
+      <label for="timezone" class="block text-sm font-medium text-gray-700 mb-1">Timezone</label>
+      <input id="timezone" name="timezone" type="text" required value="{{ shop.timezone }}"
+             placeholder="America/New_York"
+             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                    focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+      <p class="text-xs text-gray-400 mt-1">IANA timezone name, e.g. America/Chicago, Europe/London</p>
+    </div>
+
+    <!-- Hours -->
+    <div class="flex gap-4">
+      <div class="flex-1">
+        <label for="open_hour" class="block text-sm font-medium text-gray-700 mb-1">Opens (24h)</label>
+        <input id="open_hour" name="open_hour" type="number" min="0" max="23" required
+               value="{{ shop.open_hour }}"
+               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                      focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+      </div>
+      <div class="flex-1">
+        <label for="close_hour" class="block text-sm font-medium text-gray-700 mb-1">Closes (24h)</label>
+        <input id="close_hour" name="close_hour" type="number" min="1" max="24" required
+               value="{{ shop.close_hour }}"
+               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                      focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+      </div>
+    </div>
+
+    <!-- Slot duration -->
+    <div>
+      <label for="slot_minutes" class="block text-sm font-medium text-gray-700 mb-1">Slot Duration</label>
+      <select id="slot_minutes" name="slot_minutes"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                     focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+        {% for mins in [15, 20, 30, 45, 60] %}
+        <option value="{{ mins }}" {% if shop.slot_minutes == mins %}selected{% endif %}>
+          {{ mins }} minutes
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Barbers -->
+    <div>
+      <label for="barbers_raw" class="block text-sm font-medium text-gray-700 mb-1">Barbers</label>
+      <input id="barbers_raw" name="barbers_raw" type="text" required
+             value="{{ shop.barbers | join(', ') }}"
+             placeholder="Carlos, Miguel, Jose"
+             class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm
+                    focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent">
+      <p class="text-xs text-gray-400 mt-1">Comma-separated list</p>
+    </div>
+
+    <div class="pt-1">
+      <button type="submit"
+              class="bg-gray-900 text-white rounded-lg px-5 py-2.5 text-sm font-semibold
+                     hover:bg-gray-700 transition">
+        Save Settings
+      </button>
+    </div>
+
+  </form>
+</div>
+{% endblock %}

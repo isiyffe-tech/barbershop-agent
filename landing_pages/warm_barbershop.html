@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbershop AI — Classic Craftsmanship, Modern Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .pole {
+      background: repeating-linear-gradient(
+        45deg,
+        #c41e3a,
+        #c41e3a 8px,
+        white 8px,
+        white 16px,
+        #1a3a6b 16px,
+        #1a3a6b 24px,
+        white 24px,
+        white 32px
+      );
+    }
+  </style>
+</head>
+<body class="bg-amber-50 text-stone-800">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 w-full z-50 bg-amber-50/95 backdrop-blur border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-3 h-8 pole rounded-full"></div>
+        <span class="font-bold text-lg" style="font-family:'Playfair Display',serif;">BarbershopAI</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm text-stone-600">
+        <a href="#features" class="hover:text-stone-900 transition">Features</a>
+        <a href="#how" class="hover:text-stone-900 transition">How it works</a>
+        <a href="#pricing" class="hover:text-stone-900 transition">Pricing</a>
+      </div>
+      <a href="/dashboard/signup" class="bg-red-800 text-amber-50 font-medium px-5 py-2.5 rounded text-sm hover:bg-red-900 transition">
+        Start Free Trial
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="pt-36 pb-24 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-amber-100 border border-amber-300 rounded-full px-4 py-1.5 text-xs text-amber-800 font-medium mb-6">
+          ✂ Built for independent barbershops
+        </div>
+        <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6 text-stone-900">
+          The craft is yours.<br>
+          <span class="text-red-800">Let AI handle</span><br>
+          the bookings.
+        </h1>
+        <p class="text-stone-600 text-lg leading-relaxed mb-8">
+          Your clients text your WhatsApp. Our AI books them, reminds them, and keeps your
+          calendar full — so you can focus on the art of the cut.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="/dashboard/signup" class="bg-red-800 text-amber-50 font-semibold px-7 py-3.5 rounded text-sm hover:bg-red-900 transition">
+            Try free for 14 days
+          </a>
+          <a href="#how" class="border-2 border-stone-800 text-stone-800 font-semibold px-7 py-3.5 rounded text-sm hover:bg-stone-100 transition">
+            See demo →
+          </a>
+        </div>
+        <p class="text-stone-400 text-xs mt-5">No credit card · Setup in 10 minutes</p>
+      </div>
+      <!-- DECORATIVE CARD -->
+      <div class="bg-white border border-amber-200 rounded-2xl p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-3 h-10 pole rounded-full"></div>
+          <div>
+            <p class="font-bold text-stone-800">Elite Cuts</p>
+            <p class="text-xs text-stone-400">WhatsApp · AI Agent active</p>
+          </div>
+          <span class="ml-auto w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
+        </div>
+        <div class="space-y-3 text-sm">
+          <div class="bg-stone-100 rounded-xl rounded-tl-none px-4 py-3 max-w-xs text-stone-700">
+            Hi! I'd like to book a haircut with Marcus for Friday?
+          </div>
+          <div class="bg-red-800 text-amber-50 rounded-xl rounded-tr-none px-4 py-3 max-w-xs ml-auto">
+            Great! Marcus has 10am, 11:30am, and 2pm open on Friday. Which works for you?
+          </div>
+          <div class="bg-stone-100 rounded-xl rounded-tl-none px-4 py-3 max-w-xs text-stone-700">
+            10am perfect 🙏
+          </div>
+          <div class="bg-red-800 text-amber-50 rounded-xl rounded-tr-none px-4 py-3 max-w-xs ml-auto">
+            ✅ Booked! Friday 10:00am — Haircut with Marcus. You'll get a reminder 1 hour before.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-20 px-6 bg-stone-800 text-amber-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="text-xs text-amber-400 uppercase tracking-widest font-medium mb-3">What you get</p>
+        <h2 class="text-4xl font-bold">Modern tools. Barbershop soul.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-stone-700 rounded-xl p-6">
+          <p class="text-2xl mb-3">💬</p>
+          <h3 class="font-semibold mb-2">WhatsApp AI</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Books, reschedules, cancels — handles everything clients ask via text.</p>
+        </div>
+        <div class="bg-stone-700 rounded-xl p-6">
+          <p class="text-2xl mb-3">📅</p>
+          <h3 class="font-semibold mb-2">Calendar Sync</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Google Calendar stays up to date automatically. No manual entry.</p>
+        </div>
+        <div class="bg-stone-700 rounded-xl p-6">
+          <p class="text-2xl mb-3">🔗</p>
+          <h3 class="font-semibold mb-2">Booking Link</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">Your own public booking page. Add it to Instagram bio, Google Maps, anywhere.</p>
+        </div>
+        <div class="bg-stone-700 rounded-xl p-6">
+          <p class="text-2xl mb-3">📊</p>
+          <h3 class="font-semibold mb-2">Dashboard</h3>
+          <p class="text-stone-300 text-sm leading-relaxed">See today's schedule, conversations, and billing from one clean screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24 px-6 bg-amber-50">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs text-amber-700 uppercase tracking-widest font-medium mb-3">Up and running in minutes</p>
+        <h2 class="text-4xl font-bold text-stone-900">How it works</h2>
+      </div>
+      <div class="space-y-10 relative before:absolute before:left-5 before:top-0 before:bottom-0 before:w-px before:bg-amber-200">
+        <div class="flex gap-6 items-start pl-14 relative">
+          <div class="absolute left-0 w-10 h-10 rounded-full bg-red-800 text-amber-50 flex items-center justify-center font-bold text-sm">1</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Create your shop (2 min)</h3>
+            <p class="text-stone-500 text-sm">Name, barbers, hours, timezone. Start your free trial instantly.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start pl-14 relative">
+          <div class="absolute left-0 w-10 h-10 rounded-full bg-red-800 text-amber-50 flex items-center justify-center font-bold text-sm">2</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Connect Twilio + Google (5 min)</h3>
+            <p class="text-stone-500 text-sm">Link your WhatsApp number and Google Calendar in the Settings screen.</p>
+          </div>
+        </div>
+        <div class="flex gap-6 items-start pl-14 relative">
+          <div class="absolute left-0 w-10 h-10 rounded-full bg-red-800 text-amber-50 flex items-center justify-center font-bold text-sm">3</div>
+          <div>
+            <h3 class="font-bold text-lg mb-1">Share and watch it fill up</h3>
+            <p class="text-stone-500 text-sm">Post your WhatsApp number. Every text gets answered. Every slot gets booked.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-20 px-6 max-w-sm mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-2">One price. All in.</h2>
+    <p class="text-stone-500 text-sm mb-10">No hidden fees. Cancel anytime.</p>
+    <div class="bg-white border-2 border-stone-800 rounded-2xl p-8 shadow-sm">
+      <p class="text-5xl font-bold mb-1">$49<span class="text-lg text-stone-400 font-normal">/month</span></p>
+      <p class="text-stone-400 text-xs mb-8">per shop</p>
+      <ul class="space-y-3 text-sm text-stone-600 text-left mb-8">
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> WhatsApp AI booking agent</li>
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> Google Calendar integration</li>
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> Web booking link</li>
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> Dashboard + conversations</li>
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> 1-hour appointment reminders</li>
+        <li class="flex gap-2"><span class="text-red-800 font-bold">✓</span> Unlimited barbers</li>
+      </ul>
+      <a href="/dashboard/signup" class="block bg-red-800 text-amber-50 font-semibold py-3.5 rounded text-sm hover:bg-red-900 transition">
+        Start free — 14 days
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-amber-200 bg-stone-800 text-stone-400 py-8 px-6 text-center text-xs">
+    <p>✂ BarbershopAI &nbsp;·&nbsp; © 2026 &nbsp;·&nbsp; Built for the craft</p>
+  </footer>
+
+</body>
+</html>

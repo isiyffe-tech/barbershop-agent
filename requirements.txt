@@ -1,0 +1,15 @@
+anthropic
+fastapi
+uvicorn
+twilio
+google-api-python-client
+google-auth-httplib2
+google-auth-oauthlib
+python-dotenv
+python-multipart
+psycopg2-binary
+supabase
+jinja2
+itsdangerous
+stripe
+httpx
