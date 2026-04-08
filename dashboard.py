@@ -17,6 +17,7 @@ Routes:
     POST /dashboard/billing/portal           — open Stripe Customer Portal
 """
 import os
+from datetime import date, timedelta
 from urllib.parse import quote, unquote
 
 from fastapi import APIRouter, Request, Form
@@ -40,7 +41,7 @@ from database import (
     set_shop_barbers,
     create_shop,
 )
-from calendar_tools import get_today_appointments
+from calendar_tools import get_today_appointments, get_appointments_for_date
 
 router = APIRouter(prefix="/dashboard")
 
@@ -221,8 +222,19 @@ def dashboard_home(request: Request):
     if redirect:
         return redirect
 
+    today = date.today()
+    date_str = request.query_params.get("date", today.strftime("%Y-%m-%d"))
     try:
-        appointments = get_today_appointments(shop)
+        view_date = date.fromisoformat(date_str)
+    except ValueError:
+        view_date = today
+
+    prev_date = (view_date - timedelta(days=1)).strftime("%Y-%m-%d")
+    next_date = (view_date + timedelta(days=1)).strftime("%Y-%m-%d")
+    is_today = view_date == today
+
+    try:
+        appointments = get_appointments_for_date(shop, view_date.strftime("%Y-%m-%d"))
         error = None
     except Exception as e:
         appointments = []
@@ -234,6 +246,10 @@ def dashboard_home(request: Request):
         "appointments": appointments,
         "error": error,
         "active": "bookings",
+        "view_date": view_date,
+        "prev_date": prev_date,
+        "next_date": next_date,
+        "is_today": is_today,
     })
 
 
@@ -296,27 +312,34 @@ def settings_page(request: Request):
 
 
 @router.post("/settings", response_class=HTMLResponse)
-def settings_submit(
+async def settings_submit(
     request: Request,
     name: str = Form(...),
     timezone: str = Form(...),
     open_hour: int = Form(...),
     close_hour: int = Form(...),
     slot_minutes: int = Form(...),
-    barbers_raw: str = Form(...),
+    twilio_number: str = Form(""),
+    google_review_url: str = Form(""),
 ):
     shop, redirect = _get_active_shop(request)
     if redirect:
         return redirect
 
     try:
-        barber_names = [b.strip() for b in barbers_raw.split(",") if b.strip()]
+        # barber_name[] is a multi-value field — read from raw form data
+        form = await request.form()
+        barber_names = [v.strip() for v in form.getlist("barber_name[]") if v.strip()]
         if not barber_names:
             raise ValueError("At least one barber is required.")
         if open_hour >= close_hour:
             raise ValueError("Open hour must be earlier than close hour.")
 
-        update_shop_settings(shop["id"], name, timezone, open_hour, close_hour, slot_minutes)
+        update_shop_settings(
+            shop["id"], name, timezone, open_hour, close_hour, slot_minutes,
+            twilio_number=twilio_number or None,
+            google_review_url=google_review_url or None,
+        )
         set_shop_barbers(shop["id"], barber_names)
 
         shop = get_shop_by_id(shop["id"])

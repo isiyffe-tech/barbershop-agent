@@ -325,10 +325,9 @@ def get_week_stats(shop: dict) -> dict:
     }
 
 
-def get_today_appointments(shop: dict) -> list[dict]:
-    """Return today's appointments formatted for the dashboard."""
-    today = _date.today().strftime("%Y-%m-%d")
-    events = _get_events_for_date(shop, today)
+def get_appointments_for_date(shop: dict, date_str: str) -> list[dict]:
+    """Return appointments for a given date (YYYY-MM-DD) formatted for the dashboard."""
+    events = _get_events_for_date(shop, date_str)
     appointments = []
     for event in events:
         start_str = event["start"].get("dateTime", "")
@@ -350,3 +349,8 @@ def get_today_appointments(shop: dict) -> list[dict]:
             "summary": event.get("summary", ""),
         })
     return appointments
+
+
+def get_today_appointments(shop: dict) -> list[dict]:
+    """Return today's appointments formatted for the dashboard."""
+    return get_appointments_for_date(shop, _date.today().strftime("%Y-%m-%d"))

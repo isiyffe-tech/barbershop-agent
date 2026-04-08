@@ -187,14 +187,19 @@ def update_shop_settings(
     open_hour: int,
     close_hour: int,
     slot_minutes: int,
+    twilio_number: str | None = None,
+    google_review_url: str | None = None,
 ) -> None:
     with get_db() as conn:
         with conn.cursor() as cur:
             cur.execute("""
                 UPDATE shops
-                SET name = %s, timezone = %s, open_hour = %s, close_hour = %s, slot_minutes = %s
+                SET name = %s, timezone = %s, open_hour = %s, close_hour = %s, slot_minutes = %s,
+                    twilio_number = COALESCE(NULLIF(%s, ''), twilio_number),
+                    google_review_url = NULLIF(%s, '')
                 WHERE id = %s
-            """, (name, timezone, open_hour, close_hour, slot_minutes, shop_id))
+            """, (name, timezone, open_hour, close_hour, slot_minutes,
+                  twilio_number, google_review_url, shop_id))
 
 
 def set_shop_barbers(shop_id: int, names: list[str]) -> None:
